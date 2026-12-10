@@ -1,0 +1,127 @@
+{% extends "base.html" %}{% block title %}Audit Report | SEO Audit Studio{%
+endblock %} {% block content %}
+<div
+  class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4"
+>
+  <div>
+    <a href="/" class="text-secondary small">← Dashboard</a>
+    <p class="eyebrow mt-3">AUDIT REPORT #{{ audit.id }}</p>
+    <h1 class="h2 fw-bold">{{ audit.website }}</h1>
+    <div class="text-secondary small">
+      Created {{ audit.created_at.strftime("%d %b %Y, %H:%M UTC") }} · {{
+      audit.pages_crawled }} pages crawled
+    </div>
+  </div>
+  <a class="btn btn-outline-light" href="/export/{{ audit.id }}.csv"
+    >Export findings CSV ↓</a
+  >
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="stat-card">
+      <div class="small text-secondary">HEALTH SCORE</div>
+      <div class="display-4 fw-bold accent">
+        {{ audit.score }}<small class="fs-5">/100</small>
+      </div>
+      <div class="progress mt-2">
+        <div class="progress-bar" style="width:{{ audit.score }}%"></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card">
+      <div class="small text-secondary">CRITICAL ISSUES</div>
+      <div class="display-5 fw-bold text-danger">{{ counts.critical }}</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card">
+      <div class="small text-secondary">WARNINGS</div>
+      <div class="display-5 fw-bold text-warning">{{ counts.warning }}</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card">
+      <div class="small text-secondary">INFORMATIONAL</div>
+      <div class="display-5 fw-bold">{{ counts.info }}</div>
+    </div>
+  </div>
+</div>
+<div class="row g-4 mb-4">
+  <div class="col-lg-5">
+    <div class="panel">
+      <h5>Issue distribution</h5>
+      <canvas id="issueChart" height="220"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="panel">
+      <h5>Audit summary</h5>
+      <p class="text-secondary mb-2">
+        Prioritize critical indexability and crawl errors first, then resolve
+        warnings that affect page quality and usability.
+      </p>
+      <ul class="text-secondary mb-0">
+        <li>Critical: {{ counts.critical }} issue(s)</li>
+        <li>Warning: {{ counts.warning }} issue(s)</li>
+        <li>Info: {{ counts.info }} observation(s)</li>
+        <li>Pages inspected: {{ audit.pages_crawled }}</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="panel mb-4">
+  <h4 class="mb-3">Page inventory</h4>
+  <div class="table-responsive">
+    <table class="table table-dark align-middle">
+      <thead>
+        <tr>
+          <th>URL</th>
+          <th>HTTP</th>
+          <th>Title</th>
+          <th>H1</th>
+          <th>Words</th>
+          <th>Response</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in pages %}
+        <tr>
+          <td class="url-cell">{{ p.url }}</td>
+          <td>{{ p.status_code }}</td>
+          <td>{{ p.title or "—" }}</td>
+          <td>{{ p.h1_count }}</td>
+          <td>{{ p.word_count }}</td>
+          <td>{{ "%.2f"|format(p.load_time) }}s</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="panel">
+  <h4 class="mb-3">Findings & recommendations</h4>
+  {% if findings %}{% for f in findings %}
+  <div class="finding">
+    <div class="d-flex flex-wrap gap-2 align-items-center mb-1">
+      <span class="severity {{ f.severity|lower }}">{{ f.severity }}</span
+      ><span class="category">{{ f.category }}</span><b>{{ f.title }}</b>
+    </div>
+    <div class="text-secondary small mb-2">{{ f.details }}</div>
+    <div>
+      <span class="accent fw-semibold">Recommended action:</span> {{
+      f.recommendation }}
+    </div>
+    {% if f.page %}
+    <div class="small text-secondary mt-1 url-cell">{{ f.page.url }}</div>
+    {% endif %}
+  </div>
+  {% endfor %}{% else %}
+  <div class="empty-state">No issues detected by the current rule set.</div>
+  {% endif %}
+</div>
+{% endblock %} {% block scripts %}
+<script>
+  new Chart(document.getElementById("issueChart"),{type:"doughnut",data:{labels:["Critical","Warning","Info"],datasets:[{data:[{{ counts.critical }},{{ counts.warning }},{{ counts.info }}],borderWidth:0}]},options:{plugins:{legend:{labels:{color:"#dbe4f0"}}}}});
+</script>
+{% endblock %}

@@ -1,0 +1,16 @@
+:root{--bg:#080d19;--panel:#111a2b;--line:#26344b;--text:#edf3ff;--muted:#91a0b8;--blue:#5b8cff;--cyan:#4dd9e8}
+body{background:radial-gradient(circle at 80% 0%,#172747 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+.navbar{background:#080d19cc;backdrop-filter:blur(12px)}.navbar-brand{letter-spacing:.3px}
+.eyebrow{font-size:.72rem;letter-spacing:2px;color:var(--cyan);font-weight:700}.accent{color:var(--cyan)}
+.panel,.stat-card,.mini-panel{background:linear-gradient(145deg,#141f33,#0f1727);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 14px 35px #0003}
+.stat-card{height:100%;min-height:130px}.mini-panel{padding:18px}.mini-panel p{color:var(--muted);margin:7px 0 0;font-size:.9rem}
+.form-control,.form-select{background:#0b1322;border:1px solid #34435c;color:var(--text);padding:12px}.form-control:focus,.form-select:focus{background:#0b1322;color:white;border-color:var(--blue);box-shadow:0 0 0 .2rem #5b8cff22}
+.btn-primary{background:linear-gradient(90deg,#416fe8,#5a9bff);border:0;font-weight:650;padding:12px}.btn-primary:hover{filter:brightness(1.1)}
+.table{--bs-table-bg:transparent;--bs-table-color:var(--text);--bs-table-border-color:#28364d}.table thead th{color:var(--muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.7px}
+.score-pill{background:#143a45;color:#69e4d6;padding:5px 10px;border-radius:20px;font-weight:700}.empty-state{padding:45px 12px;text-align:center;color:var(--muted)}
+.progress{background:#26344b;height:7px}.progress-bar{background:linear-gradient(90deg,#4dd9e8,#5b8cff)}
+.finding{padding:17px 0;border-bottom:1px solid var(--line)}.finding:last-child{border-bottom:0}.severity{font-size:.72rem;font-weight:800;text-transform:uppercase;padding:4px 9px;border-radius:20px}
+.severity.critical{background:#4c202b;color:#ff9aa9}.severity.warning{background:#4a3719;color:#ffd27a}.severity.info{background:#1d3450;color:#9bcaff}
+.category{font-size:.75rem;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:3px 8px}
+.url-cell{max-width:340px;overflow-wrap:anywhere;font-size:.86rem}
+footer{margin-top:50px}

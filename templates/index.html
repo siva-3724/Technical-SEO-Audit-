@@ -1,0 +1,127 @@
+{% extends "base.html" %}{% block title %}Dashboard | SEO Audit Studio{%
+endblock %} {% block content %}
+<div class="row align-items-center mb-4">
+  <div class="col-lg-8">
+    <p class="eyebrow">WEBSITE HEALTH MONITOR</p>
+    <h1 class="display-5 fw-bold">
+      Technical SEO <span class="accent">Audit Studio</span>
+    </h1>
+    <p class="text-secondary">
+      Crawl a website, identify technical issues, and turn findings into
+      practical optimization tasks.
+    </p>
+  </div>
+  <div class="col-lg-4">
+    <div class="stat-card">
+      <div class="text-secondary small">AUDITS COMPLETED</div>
+      <div class="display-6 fw-bold">{{ total }}</div>
+    </div>
+  </div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="panel h-100">
+      <h4 class="mb-3">Start a new audit</h4>
+      <form method="POST" action="/audit" id="auditForm">
+        <label class="form-label">Website URL</label
+        ><input
+          class="form-control mb-3"
+          type="url"
+          name="website"
+          placeholder="https://example.com"
+          required
+        />
+        <label class="form-label">Maximum pages to crawl</label
+        ><select class="form-select mb-3" name="max_pages">
+          <option value="5">5 pages · Quick</option>
+          <option value="10" selected>10 pages · Recommended</option>
+          <option value="20">20 pages</option>
+          <option value="30">30 pages · Maximum</option>
+        </select>
+        <div class="small text-secondary mb-3">
+          The crawler stays on the same host, checks robots.txt, and uses a
+          polite delay. Large sites are capped.
+        </div>
+        <button class="btn btn-primary w-100" id="auditBtn">
+          Run Technical SEO Audit
+        </button>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="panel h-100">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="mb-0">Recent audits</h4>
+        <span class="small text-secondary">Latest 8</span>
+      </div>
+      {% if audits %}
+      <div class="table-responsive">
+        <table class="table table-dark table-hover align-middle">
+          <thead>
+            <tr>
+              <th>Website</th>
+              <th>Score</th>
+              <th>Pages</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for a in audits %}
+            <tr>
+              <td>
+                <div class="fw-semibold">{{ a.website }}</div>
+                <small class="text-secondary"
+                  >{{ a.created_at.strftime("%d %b %Y %H:%M") }}</small
+                >
+              </td>
+              <td><span class="score-pill">{{ a.score }}/100</span></td>
+              <td>{{ a.pages_crawled }}</td>
+              <td>
+                <a
+                  class="btn btn-sm btn-outline-light"
+                  href="/report/{{ a.id }}"
+                  >View</a
+                >
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty-state">
+        No audits yet. Enter a website URL to create your first report.
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+<div class="row g-3 mt-2">
+  <div class="col-md-4">
+    <div class="mini-panel">
+      <b>On-page SEO</b>
+      <p>Titles, descriptions, headings and canonical tags.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="mini-panel">
+      <b>Crawlability & indexability</b>
+      <p>HTTP status, robots directives and crawl permissions.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="mini-panel">
+      <b>Technical quality</b>
+      <p>HTTPS, mobile viewport, images and response time.</p>
+    </div>
+  </div>
+</div>
+{% endblock %} {% block scripts %}
+<script>
+  document.getElementById("auditForm").addEventListener("submit", () => {
+    const b = document.getElementById("auditBtn");
+    b.disabled = true;
+    b.textContent = "Auditing website… Please wait";
+  });
+</script>
+{% endblock %}
